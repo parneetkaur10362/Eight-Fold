@@ -1,0 +1,78 @@
+TECHNICAL DESIGN · MULTI-SOURCE CANDIDATE DATA TRANSFORMER
+Eightfold Engineering Intern Assignment · Step 1
+Parneet Kaur · parneetkaur@eightfold · June 2026
+
+① PIPELINE BREAKDOWN
+DETECT → EXTRACT → NORMALIZE → MERGE → CONFIDENCE → PROJECT → VALIDATE → OUTPUT
+
+- Detect: File extension + JSON key heuristics distinguish ATS blob from GitHub profile JSON.
+- Extract: Source-specific parsers (CSV, ATS JSON, GitHub JSON, TXT) produce partial Candidate objects.
+- Normalize: Phones → E.164 format · Dates → YYYY-MM · Skills → canonical dict · Country → ISO-3166 alpha-2.
+- Merge: Records grouped by normalised name; highest-confidence field value wins; all provenance accumulated.
+- Project: Runtime JSON config reshapes canonical record — rename fields, remap paths, subset, per-field normalise.
+- Validate: Required-field check, type coercion, missing-value policy applied (null / omit / error).
+
+────────────────────────────────────────────────────────────────────────
+② CANONICAL OUTPUT SCHEMA
+Field               Type / Shape                    Note
+candidate_id        string                          UUID, stable per run
+full_name           string                          
+emails              string[]                        lowercase-trimmed
+phones              string[]                        E.164 (+1...)
+location            {city, region, country}         ISO-3166 alpha-2
+links               {linkedin, github, portfolio}   
+headline            string | null                   
+years_experience    number | null                   
+skills              [{name, confidence, sources[]}] canonical
+experience          [{company, title, start, end}]  YYYY-MM
+education           [{institution, degree, field}]  
+provenance          [{field, source, method}]       origin trail
+overall_confidence  float 0-1                       avg of weights
+
+Formats: Phones→E.164 · Dates→YYYY-MM · Skills→canonical ("reactjs"→"React") · Country→ISO-3166 alpha-2
+
+────────────────────────────────────────────────────────────────────────
+③ SOURCES & CONFIDENCE WEIGHTS
+Source                  Type            Weight
+ATS JSON blob           Structured      0.9
+Recruiter CSV export    Structured      0.8
+GitHub profile JSON     Unstructured    0.7
+Recruiter notes (.txt)  Unstructured    0.5
+
+Overall confidence = weighted avg across all contributing sources.
+
+────────────────────────────────────────────────────────────────────────
+④ MERGE & CONFLICT-RESOLUTION POLICY
+- Match key: Normalised full name (lowercase). Fallback → first email → phone.
+- Field conflict: Highest-confidence source value wins. Ties → most recent record.
+- Strings: Higher-confidence overwrites lower. Empty string = absent.
+- Lists (emails, phones): Union with case-insensitive dedup; order preserved.
+- Skills: Merged by canonical name; highest confidence kept, sources unioned.
+- Experience / Education: Dedup by (company, title); record with dates wins.
+- Provenance: All (field, source, method) entries accumulated — never discarded.
+- Determinism: Sources sorted by confidence desc before merge → same inputs, same output.
+
+────────────────────────────────────────────────────────────────────────
+⑤ RUNTIME CUSTOM-OUTPUT CONFIG (PROJECTION + VALIDATION)
+JSON config loaded at runtime — no code changes needed. Config can:
+- Select a subset of canonical fields to include.
+- Rename / remap via "from" path — e.g. emails[0], links.github, skills[].name.
+- Per-field normalise: "E.164" for phones · "canonical" for skills.
+- Toggle provenance and confidence on or off.
+- Missing policy: "null" · "omit" · "error".
+
+Canonical record never mutated — multiple configs can run on same merged record.
+
+────────────────────────────────────────────────────────────────────────
+⑥ EDGE CASES & WHAT I'D LEAVE OUT UNDER TIME PRESSURE
+Edge Case               Handling
+Missing / empty file    Caught; warning logged; pipeline continues.
+Malformed JSON or CSV   Parser returns [] — run never crashes.
+Conflicting email       Both kept (union). Higher-confidence first.
+Unknown phone format    Best-effort E.164; unparseable → empty, not invented.
+Unknown skill synonym   Falls back to title-cased original — never dropped.
+
+Out of scope: Fuzzy name matching · LinkedIn scraping (auth) · PDF/DOCX OCR · Live GitHub API.
+
+────────────────────────────────────────────────────────────────────────
+Pure Python 3.11 · Zero external dependencies · 39 unit tests passing

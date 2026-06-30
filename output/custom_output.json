@@ -1,0 +1,46 @@
+[
+  {
+    "candidate_name": "Alice Smith",
+    "primary_email": "alice.smith@gmail.com",
+    "primary_phone": "+15550192834",
+    "github_link": "https://github.com/alicesmith",
+    "experience_summary": "Full-stack engineer passionate about python, django, and react. Building tools for automation.",
+    "total_years_exp": 3.0,
+    "skill_names": [
+      "Python",
+      "Django",
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "PostgreSQL"
+    ],
+    "overall_confidence": 0.725
+  },
+  {
+    "candidate_name": "Bob Jones",
+    "primary_email": "bob.jones@work.io",
+    "primary_phone": "+15551234567",
+    "experience_summary": "Senior developer",
+    "total_years_exp": 8.0,
+    "skill_names": [
+      "Node.js",
+      "JavaScript",
+      "AWS"
+    ],
+    "overall_confidence": 0.733
+  },
+  {
+    "candidate_name": "Charlie Brown",
+    "primary_email": "charlie.b@gmail.com",
+    "primary_phone": "+15559876543",
+    "experience_summary": "Data Analyst",
+    "skill_names": [
+      "Python",
+      "Excel",
+      "SQL",
+      "Tableau"
+    ],
+    "overall_confidence": 0.65
+  }
+]

@@ -1,0 +1,14 @@
+Candidate: Charlie Brown
+Contact info: reach him at charlie.b@gmail.com or call 555.987.6543.
+He is a Data Analyst who has worked at DataInc for 2 years (from 2024-03 to 2026-05).
+Charlie's skills include SQL, Python, Tableau, and Excel.
+Education: Graduated from Boston University with a BS in Computer Science in 2023.
+Overall impression: strong analytical mindset, good communication skills.
+---
+Also chatted with Alice Smith. She updated her email to alice.smith@outlook.com (preferred).
+She mentioned she worked at TechCorp starting from 2023-01 to present as a Software Engineer.
+Her core skills are React, Python, Django, and PostgreSQL.
+---
+Bob Jones notes: Bob can be reached at bob.jones@work.io. Lead Software Engineer at InnoSoft Corp.
+He has 8 years of experience, specialized in AWS and Node.js.
+Education: MS in Software Engineering from Stanford (graduated 2018).

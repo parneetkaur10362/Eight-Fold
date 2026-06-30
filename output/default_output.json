@@ -1,0 +1,461 @@
+[
+  {
+    "candidate_id": "ef78f4b8-f7c4-4a21-ab12-f524fdcfa9e5",
+    "full_name": "Alice Smith",
+    "emails": [
+      "alice.smith@gmail.com",
+      "alice.smith@email.com",
+      "alice.smith@outlook.com"
+    ],
+    "phones": [
+      "+15550192834"
+    ],
+    "location": null,
+    "links": {
+      "github": "https://github.com/alicesmith",
+      "portfolio": "https://alicesmith.dev"
+    },
+    "headline": "Full-stack engineer passionate about python, django, and react. Building tools for automation.",
+    "years_experience": 3.0,
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json",
+          "data/github_profile.json"
+        ]
+      },
+      {
+        "name": "Django",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json"
+        ]
+      },
+      {
+        "name": "React",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "confidence": 0.7,
+        "sources": [
+          "data/github_profile.json"
+        ]
+      },
+      {
+        "name": "HTML",
+        "confidence": 0.7,
+        "sources": [
+          "data/github_profile.json"
+        ]
+      },
+      {
+        "name": "CSS",
+        "confidence": 0.7,
+        "sources": [
+          "data/github_profile.json"
+        ]
+      },
+      {
+        "name": "PostgreSQL",
+        "confidence": 0.5,
+        "sources": [
+          "data/recruiter_notes.txt"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "company": "TechCorp",
+        "title": "Software Engineer II",
+        "summary": "Role from ATS JSON export"
+      },
+      {
+        "company": "TechCorp",
+        "title": "Software Engineer",
+        "start": "2023-01",
+        "end": "Present",
+        "summary": "Extracted from recruiter notes"
+      }
+    ],
+    "education": null,
+    "overall_confidence": 0.725,
+    "provenance": [
+      {
+        "field": "full_name",
+        "source": "data/ats_blob.json",
+        "method": "json-combine"
+      },
+      {
+        "field": "emails",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "phones",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "years_experience",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "experience",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "headline",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "skills",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "full_name",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "phones",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "headline",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "full_name",
+        "source": "data/github_profile.json",
+        "method": "github-api"
+      },
+      {
+        "field": "links",
+        "source": "data/github_profile.json",
+        "method": "github-api"
+      },
+      {
+        "field": "headline",
+        "source": "data/github_profile.json",
+        "method": "github-api"
+      },
+      {
+        "field": "skills",
+        "source": "data/github_profile.json",
+        "method": "github-api"
+      },
+      {
+        "field": "full_name",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "skills",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      }
+    ]
+  },
+  {
+    "candidate_id": "55dc1867-f642-4b05-8277-76c675b1e369",
+    "full_name": "Bob Jones",
+    "emails": [
+      "bob.jones@work.io"
+    ],
+    "phones": [
+      "+15551234567"
+    ],
+    "location": null,
+    "links": null,
+    "headline": "Senior developer",
+    "years_experience": 8.0,
+    "skills": [
+      {
+        "name": "Node.js",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json"
+        ]
+      },
+      {
+        "name": "AWS",
+        "confidence": 0.9,
+        "sources": [
+          "data/recruiter_notes.txt",
+          "data/ats_blob.json"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "company": "InnoSoft Corp",
+        "title": "Lead Software Engineer",
+        "summary": "Role from ATS JSON export"
+      },
+      {
+        "company": "InnoSoft",
+        "title": "Senior developer",
+        "summary": "Current role from recruiter CSV export"
+      }
+    ],
+    "education": [
+      {
+        "institution": "Stanford",
+        "degree": "MS",
+        "field": "Software Engineering",
+        "end_year": 2018
+      }
+    ],
+    "overall_confidence": 0.733,
+    "provenance": [
+      {
+        "field": "full_name",
+        "source": "data/ats_blob.json",
+        "method": "json-combine"
+      },
+      {
+        "field": "emails",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "phones",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "years_experience",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "experience",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "headline",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "skills",
+        "source": "data/ats_blob.json",
+        "method": "json-exact"
+      },
+      {
+        "field": "full_name",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "phones",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "headline",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "full_name",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "skills",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "years_experience",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "education",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      }
+    ]
+  },
+  {
+    "candidate_id": "12044284-d846-40b4-a6cc-db89fc1f482a",
+    "full_name": "Charlie Brown",
+    "emails": [
+      "charlie.b@gmail.com"
+    ],
+    "phones": [
+      "+15559876543"
+    ],
+    "location": null,
+    "links": null,
+    "headline": "Data Analyst",
+    "years_experience": null,
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.5,
+        "sources": [
+          "data/recruiter_notes.txt"
+        ]
+      },
+      {
+        "name": "Excel",
+        "confidence": 0.5,
+        "sources": [
+          "data/recruiter_notes.txt"
+        ]
+      },
+      {
+        "name": "SQL",
+        "confidence": 0.5,
+        "sources": [
+          "data/recruiter_notes.txt"
+        ]
+      },
+      {
+        "name": "Tableau",
+        "confidence": 0.5,
+        "sources": [
+          "data/recruiter_notes.txt"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "company": "DataInc",
+        "title": "Data Analyst",
+        "start": "2024-03",
+        "end": "2026-05",
+        "summary": "Extracted from recruiter notes"
+      }
+    ],
+    "education": [
+      {
+        "institution": "Boston University",
+        "degree": "BS",
+        "field": "Computer Science",
+        "end_year": 2023
+      }
+    ],
+    "overall_confidence": 0.65,
+    "provenance": [
+      {
+        "field": "full_name",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "phones",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "headline",
+        "source": "data/recruiter_export.csv",
+        "method": "csv-row"
+      },
+      {
+        "field": "full_name",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "emails",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "skills",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "experience",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      },
+      {
+        "field": "education",
+        "source": "data/recruiter_notes.txt",
+        "method": "txt-regex"
+      }
+    ]
+  }
+]

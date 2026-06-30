@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Step 1 - Technical Design · one page · no code</title>
+<style>
+  @page { size: A4; margin: 15mm 20mm 15mm 20mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 9.5pt;
+    color: #333333;
+    background: #ffffff;
+    line-height: 1.4;
+  }
+
+  /* Title matching pattern */
+  .title {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #1a56b0;
+    margin-bottom: 6px;
+  }
+
+  .intro {
+    font-size: 10pt;
+    margin-bottom: 12px;
+    color: #111111;
+  }
+
+  .section-title {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #111111;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 2px;
+  }
+
+  /* Bullet points */
+  ul {
+    padding-left: 18px;
+    margin-bottom: 8px;
+  }
+  li {
+    font-size: 9.5pt;
+    margin-bottom: 3px;
+    color: #333333;
+  }
+  li b {
+    color: #111111;
+  }
+
+  /* Simple clean tables with white background and black borders */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 6px 0;
+    background: #ffffff;
+  }
+  th {
+    font-weight: bold;
+    border: 1px solid #777777;
+    padding: 3px 6px;
+    text-align: left;
+    background: #f7f7f7;
+    color: #111111;
+  }
+  td {
+    border: 1px solid #777777;
+    padding: 3px 6px;
+    background: #ffffff;
+    color: #333333;
+    vertical-align: top;
+  }
+
+  .footer {
+    margin-top: 15px;
+    font-size: 8pt;
+    color: #777777;
+    border-top: 1px solid #dddddd;
+    padding-top: 4px;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<div class="title">Step 1 - Technical Design · one page · no code</div>
+<div class="intro">
+  Before writing code, this document frames the design and implementation plan for the Multi-Source Candidate Data Transformer. It defines the pipeline structure, schema, merging rules, projection behavior, and edge cases.
+</div>
+
+<!-- 1. PIPELINE -->
+<div class="section-title">1. Pipeline &amp; Step Breakdown</div>
+<p style="margin-bottom: 4px; font-weight: bold; color: #1a56b0;">
+  DETECT → EXTRACT → NORMALIZE → MERGE → CONFIDENCE → PROJECT → VALIDATE → OUTPUT
+</p>
+<ul>
+  <li><b>DETECT:</b> Analyzes inputs (file extensions and JSON root key structure) to dynamically identify format types (ATS JSON vs. GitHub profile).</li>
+  <li><b>EXTRACT:</b> Ingests documents using specific parsers (CSV, ATS JSON, GitHub profile, and TXT recruiter notes) to yield partial Candidate records.</li>
+  <li><b>NORMALIZE:</b> Transforms data into canonical formats: phone numbers to E.164, dates to YYYY-MM, countries to ISO-3166, and skills to standardized tags.</li>
+  <li><b>MERGE:</b> Matches profiles by lowercase trimmed full name, merging field values. Conflicting scalar fields are resolved by source confidence.</li>
+  <li><b>CONFIDENCE:</b> Calculates overall candidate confidence as the weighted average of confidence values from all contributing sources.</li>
+  <li><b>PROJECT:</b> Reshapes output dictionary dynamically using a runtime JSON schema config (supports field selection, renaming, and mapping).</li>
+  <li><b>VALIDATE:</b> Applies type checks and missing-field policies (null, omit, or raise error) before writing the final output.</li>
+</ul>
+
+<!-- 2. SCHEMA -->
+<div class="section-title">2. Canonical Output Schema &amp; Normalization</div>
+<table>
+  <tr>
+    <th style="width: 25%;">Field</th>
+    <th style="width: 35%;">Type / Structure</th>
+    <th style="width: 40%;">Normalization Format &amp; Rule</th>
+  </tr>
+  <tr>
+    <td><b>candidate_id</b></td>
+    <td>string (UUID)</td>
+    <td>Globally unique stable identifier generated per candidate.</td>
+  </tr>
+  <tr>
+    <td><b>full_name</b></td>
+    <td>string</td>
+    <td>Normalized to Title Case with leading/trailing whitespaces removed.</td>
+  </tr>
+  <tr>
+    <td><b>emails</b> / <b>phones</b></td>
+    <td>string[]</td>
+    <td>Emails lowercased. Phones converted to E.164 (e.g. +15551234567).</td>
+  </tr>
+  <tr>
+    <td><b>location</b></td>
+    <td>{ city, region, country }</td>
+    <td>Country converted to ISO-3166 alpha-2 code (e.g. US, IN).</td>
+  </tr>
+  <tr>
+    <td><b>skills</b></td>
+    <td>[{ name, confidence, sources }]</td>
+    <td>Names normalized via canonical dictionary mapping (e.g., "reactjs" to "React").</td>
+  </tr>
+  <tr>
+    <td><b>experience</b></td>
+    <td>[{ company, title, start, end }]</td>
+    <td>Dates normalized to YYYY-MM (or "Present"). Deduplicated by company + title.</td>
+  </tr>
+  <tr>
+    <td><b>provenance</b></td>
+    <td>[{ field, source, method }]</td>
+    <td>Metadata tracking the file source and extraction parser used per field.</td>
+  </tr>
+</table>
+
+<!-- 3. MERGE -->
+<div class="section-title">3. Merge, Conflict-Resolution &amp; Confidence Policy</div>
+<ul>
+  <li><b>Match Key:</b> Primary matching uses lowercase trimmed full name. Fallbacks check email matches and phone matches.</li>
+  <li><b>Conflict Resolution:</b> High-reliability structured sources override low-reliability unstructured ones based on source confidence weights.</li>
+  <li><b>Lists:</b> Array fields (emails, phones) are unioned to preserve all data. Duplicate entries are removed case-insensitively.</li>
+  <li><b>Confidence Assignment:</b> Source records have static reliability weights: ATS JSON (0.9), Recruiter CSV (0.8), GitHub Profile (0.7), and Recruiter Notes (0.5). Overall candidate confidence is the average weight of all contributing sources.</li>
+</ul>
+
+<!-- 4. RUNTIME CONFIG -->
+<div class="section-title">4. Runtime Custom-Output Configuration</div>
+<p style="margin-bottom: 4px;">
+  The projection engine applies a custom runtime JSON configuration to shape output files without code modifications:
+</p>
+<ul>
+  <li><b>Field Remapping:</b> Defines target names using the <code>from</code> attribute with support for path resolution (e.g., <code>emails[0]</code> or <code>links.github</code>).</li>
+  <li><b>Missing Field Policy:</b> Supports three values: <code>"null"</code> (writes field as null), <code>"omit"</code> (omits key from output), or <code>"error"</code> (raises exception).</li>
+  <li><b>Formatting Overrides:</b> Allows applying secondary normalizations (e.g., forcing E.164 format or canonical skill mapping) at output time.</li>
+</ul>
+
+<!-- 5. EDGE CASES -->
+<div class="section-title">5. Edge Cases &amp; Time Pressure Compromises</div>
+<table>
+  <tr>
+    <th style="width: 30%;">Edge Case Scenario</th>
+    <th style="width: 70%;">Implementation Handling</th>
+  </tr>
+  <tr>
+    <td><b>Malformed/Empty Source File</b></td>
+    <td>The parser catches reading exceptions, logs a warning, and returns an empty record set so the run continues.</td>
+  </tr>
+  <tr>
+    <td><b>Conflicting Email Addresses</b></td>
+    <td>All unique emails are captured in the emails list, with the highest-confidence source email positioned first.</td>
+  </tr>
+  <tr>
+    <td><b>Non-standard Phone/Date Input</b></td>
+    <td>Normalizer uses fallback regexes. Non-parseable values default to raw text or empty strings instead of crashing.</td>
+  </tr>
+</table>
+<p class="note" style="margin-top: 4px;">
+  <b>Out of Scope under Time Pressure:</b> Fuzzy string name matching (e.g., Soundex/Levenshtein), automated LinkedIn profile scraping (auth requirement), OCR scanning of image/PDF resumes, and real-time network GitHub API queries.
+</p>
+
+<div class="footer">
+  Parneet Kaur · Candidate Data Transformer Design · Page 1 of 1
+</div>
+
+</body>
+</html>

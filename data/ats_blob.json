@@ -1,0 +1,22 @@
+[
+  {
+    "first_name": "Alice",
+    "last_name": "Smith",
+    "contact_email": "alice.smith@gmail.com",
+    "mobile": "+1-555-019-2834",
+    "org": "TechCorp",
+    "position": "Software Engineer II",
+    "experience_years": 3,
+    "skills_list": ["Python", "Django", "ReactJS"]
+  },
+  {
+    "first_name": "Bob",
+    "last_name": "Jones",
+    "contact_email": "bob.jones@work.io",
+    "mobile": "5551234567",
+    "org": "InnoSoft Corp",
+    "position": "Lead Software Engineer",
+    "experience_years": 8,
+    "skills_list": ["NodeJS", "JavaScript", "AWS"]
+  }
+]

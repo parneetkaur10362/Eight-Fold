@@ -1,0 +1,4 @@
+name,email,phone,current_company,title
+"Alice Smith","alice.smith@email.com","+1 (555) 019-2834","TechCorp","Software Engineer"
+"Bob Jones","bob.jones@work.io","(555) 123-4567","InnoSoft","Senior developer"
+"Charlie Brown","charlie.b@gmail.com","555-987-6543","DataInc","Data Analyst"

@@ -1,0 +1,21 @@
+{
+  "login": "alicesmith",
+  "name": "Alice Smith",
+  "bio": "Full-stack engineer passionate about python, django, and react. Building tools for automation.",
+  "html_url": "https://github.com/alicesmith",
+  "blog": "https://alicesmith.dev",
+  "public_repos": 15,
+  "languages": ["Python", "JavaScript", "HTML", "CSS"],
+  "repos": [
+    {
+      "name": "django-dashboard",
+      "language": "Python",
+      "stargazers_count": 12
+    },
+    {
+      "name": "react-charts",
+      "language": "JavaScript",
+      "stargazers_count": 8
+    }
+  ]
+}
