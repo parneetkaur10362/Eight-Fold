@@ -45,8 +45,20 @@
     color: #e0f2fe;
     font-size: 11px;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 6px 14px;
     border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .badge-pip:hover {
+    background: #0284c7;
+    transform: translateY(-1px);
+  }
+
+  .badge-pip:active {
+    transform: translateY(0);
   }
 
   .grid {
@@ -55,6 +67,117 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 24px;
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-content {
+    background: #1e293b;
+    border: 1px solid #3b82f6;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 800px;
+    padding: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover {
+    color: #fff;
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #38bdf8, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .modal-subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 24px;
+  }
+
+  .pipeline-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .step-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .step-card:hover {
+    border-color: #38bdf8;
+  }
+
+  .step-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: #38bdf8;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .step-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
   }
 
   /* Candidate Card */
@@ -69,32 +192,32 @@
     flex-direction: column;
     justify-content: space-between;
   }
-
+  
   .card:hover {
     transform: translateY(-4px);
     border-color: #3b82f6;
   }
-
+  
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 16px;
   }
-
+  
   .name-block h2 {
     font-size: 20px;
     font-weight: 600;
     color: #fff;
   }
-
+  
   .headline {
     font-size: 13px;
     color: #94a3b8;
     margin-top: 4px;
     line-height: 1.4;
   }
-
+  
   .conf-badge {
     font-size: 11px;
     font-weight: 600;
@@ -104,12 +227,12 @@
   }
   .conf-hi { background: #065f46; color: #34d399; }
   .conf-med { background: #1e3a8a; color: #60a5fa; }
-
+  
   /* Details list */
   .details-list {
     margin-bottom: 20px;
   }
-
+  
   .detail-item {
     font-size: 13px;
     color: #cbd5e1;
@@ -118,16 +241,16 @@
     align-items: flex-start;
     gap: 8px;
   }
-
+  
   .detail-item strong {
     color: #94a3b8;
     min-width: 70px;
   }
-
+  
   .skills-container {
     margin-bottom: 20px;
   }
-
+  
   .skills-title {
     font-size: 12px;
     font-weight: 600;
@@ -136,13 +259,13 @@
     letter-spacing: 0.5px;
     margin-bottom: 8px;
   }
-
+  
   .skills-flex {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
-
+  
   .skill-tag {
     background: #0f172a;
     border: 1px solid #334155;
@@ -151,7 +274,7 @@
     padding: 3px 8px;
     border-radius: 6px;
   }
-
+  
   /* Timeline */
   .section-title {
     font-size: 12px;
@@ -163,18 +286,18 @@
     border-bottom: 1px solid #334155;
     padding-bottom: 4px;
   }
-
+  
   .timeline {
     margin-bottom: 16px;
   }
-
+  
   .timeline-item {
     position: relative;
     padding-left: 14px;
     margin-bottom: 8px;
     font-size: 12px;
   }
-
+  
   .timeline-item::before {
     content: '';
     position: absolute;
@@ -185,24 +308,24 @@
     border-radius: 50%;
     background: #3b82f6;
   }
-
+  
   .timeline-title {
     font-weight: 500;
     color: #fff;
   }
-
+  
   .timeline-sub {
     color: #94a3b8;
     font-size: 11px;
   }
-
+  
   .provenance-section {
     background: #0f172a;
     border-radius: 8px;
     padding: 10px;
     margin-top: auto;
   }
-
+  
   .provenance-title {
     font-size: 10px;
     font-weight: 600;
@@ -210,7 +333,7 @@
     text-transform: uppercase;
     margin-bottom: 4px;
   }
-
+  
   .prov-grid {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -227,8 +350,54 @@
     <h1>Candidate Profiles Dashboard</h1>
     <p>Visualizing deterministic merged output data from structured &amp; unstructured sources</p>
   </div>
-  <div class="badge-pip">Pure Python Pipeline Output</div>
+  <button class="badge-pip" onclick="openPipelineModal()">View Pipeline Flow</button>
 </header>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" id="pipeline-modal" onclick="closePipelineModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closePipelineModal(event)">&times;</button>
+    <h2 class="modal-title">Deterministic Data Pipeline Flow</h2>
+    <div class="modal-subtitle">The candidate data transformer follows a strict 7-stage pipeline to parse, merge, and clean the data.</div>
+    <div class="pipeline-steps">
+      <div class="step-card">
+        <div class="step-num">Stage 1</div>
+        <div class="step-name">DETECT</div>
+        <div class="step-desc">Identifies formats from file extensions &amp; root schema checks (e.g. ATS JSON vs GitHub profile).</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 2</div>
+        <div class="step-name">EXTRACT</div>
+        <div class="step-desc">Ingests inputs using CSV, ATS JSON, GitHub, &amp; free-text regex TXT note parsers.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 3</div>
+        <div class="step-name">NORMALIZE</div>
+        <div class="step-desc">Standardizes phones to E.164, dates to YYYY-MM, skills to canonical, &amp; countries to ISO.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 4</div>
+        <div class="step-name">MERGE</div>
+        <div class="step-desc">Matches profiles by name; resolves field conflicts using confidence-weighted source rules.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 5</div>
+        <div class="step-name">CONFIDENCE</div>
+        <div class="step-desc">Averages reliability weights of all source documents contributing to the candidate profile.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 6</div>
+        <div class="step-name">PROJECT</div>
+        <div class="step-desc">Dynamically filters, renames, and formats canonical attributes according to JSON configs.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Stage 7</div>
+        <div class="step-name">VALIDATE</div>
+        <div class="step-desc">Runs schema checks &amp; processes missing keys under null/omit/error policies.</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="grid" id="dashboard-grid">
   <!-- Dynamic cards inserted here -->
@@ -363,6 +532,15 @@
 
     grid.appendChild(card);
   });
+
+  function openPipelineModal() {
+    document.getElementById("pipeline-modal").classList.add("active");
+  }
+
+  function closePipelineModal(e) {
+    if (e) e.stopPropagation();
+    document.getElementById("pipeline-modal").classList.remove("active");
+  }
 </script>
 
 </body>
