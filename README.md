@@ -4,6 +4,14 @@ A deterministic, configurable pipeline that ingests candidate information from
 multiple structured and unstructured sources, normalises formats, resolves
 conflicts, and produces a single canonical JSON profile per candidate.
 
+## 🌟 Interactive Profiles Dashboard
+We have built a beautiful, fully responsive **Candidate Profiles Dashboard** to visualize the resolved output profiles directly in your browser. 
+To launch the dashboard, double-click on **`dashboard.html`** or execute:
+```bash
+open dashboard.html
+```
+Click on **"View Pipeline Flow"** in the dashboard header to see a detailed step-by-step interactive diagram of the processing stages.
+
 ## Quick Start
 
 ```bash
